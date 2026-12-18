@@ -1,0 +1,214 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --black: #09090D;
+  --panel: #13121A;
+  --violet: #8060A8;
+  --gold: #C9A45C;
+  --gold-light: #EAD39A;
+  --white: #F5F2F7;
+  --muted: #AAA4B3;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+a:hover {
+  color: var(--gold-light);
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+h1 {
+  color: var(--gold);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+}
+
+h2 {
+  color: var(--gold-light);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+p {
+  color: var(--muted);
+}
+
+button {
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.gc-header {
+  width: 100%;
+  padding: 25px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(201,164,92,.2);
+}
+
+.gc-logo {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  letter-spacing: 4px;
+}
+
+.gc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.gc-nav a {
+  color: var(--white);
+  font-size: .75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.gc-nav a:hover {
+  color: var(--gold);
+}
+
+.gc-main {
+  width: min(1200px, 90%);
+  margin: auto;
+  padding: 90px 0;
+}
+
+.gc-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.gc-heading p {
+  margin-top: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: .75rem;
+}
+
+.gc-button {
+  display: inline-block;
+  padding: 13px 30px;
+  background: var(--gold);
+  color: var(--black);
+  border: 1px solid var(--gold);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.gc-button:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+.gc-card {
+  background: var(--panel);
+  border: 1px solid rgba(201,164,92,.18);
+  padding: 25px;
+  transition: .3s ease;
+}
+
+.gc-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.gc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.gc-image {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.gc-back {
+  display: inline-block;
+  margin-top: 50px;
+  color: var(--gold);
+  font-size: .8rem;
+  letter-spacing: 1px;
+}
+
+.gc-footer {
+  padding: 35px 6%;
+  border-top: 1px solid rgba(201,164,92,.2);
+  text-align: center;
+  color: var(--muted);
+  font-size: .7rem;
+  letter-spacing: 2px;
+}
+
+.gc-form {
+  width: min(600px, 100%);
+  margin: auto;
+  display: grid;
+  gap: 18px;
+}
+
+.gc-form input,
+.gc-form select,
+.gc-form textarea {
+  width: 100%;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid rgba(201,164,92,.3);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.gc-form label {
+  color: var(--gold-light);
+  font-size: .8rem;
+}
+
+@media (max-width: 700px) {
+  .gc-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .gc-nav {
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .gc-main {
+    padding: 55px 0;
+  }
+}
