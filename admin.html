@@ -1,27 +1,95 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administración | GLOBAL CROWNES</title>
+  <title>Administration | GLOBAL CROWNES</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>GLOBAL CROWNES</h1>
-  <h2>PANEL DE ADMINISTRACIÓN</h2>
-  <p>Centro de control de GLOBAL CROWNES 2027.</p>
 
-  <nav>
-    <a href="inscripcion.html">Inscripciones</a>
-    <a href="concursantes.html">Concursantes</a>
-    <a href="entrevistas.html">Entrevistas</a>
-    <a href="votaciones.html">Votaciones</a>
-    <a href="galas.html">Galas</a>
-    <a href="calendario.html">Calendario</a>
-    <a href="equipo.html">Equipo</a>
-  </nav>
+  <header class="gc-header">
+    <a href="index.html" class="gc-logo">GLOBAL CROWNES</a>
+    <nav class="gc-nav">
+      <a href="index.html">Sitio público</a>
+      <a href="login.html">Cerrar sesión</a>
+    </nav>
+  </header>
 
-  <p>Desde aquí se administrarán las solicitudes, los permisos, las publicaciones y las actividades del certamen.</p>
+  <main class="gc-main">
 
-  <a href="index.html">Volver al inicio</a>
+    <section class="gc-heading">
+      <p>PRIVATE MANAGEMENT SYSTEM</p>
+      <h1>ADMINISTRATION</h1>
+      <p>GLOBAL CROWNES · CONTROL CENTER</p>
+    </section>
+
+    <section class="gc-grid">
+
+      <article class="gc-card">
+        <h2>CONTESTANTS</h2>
+        <p>Administración de participantes, postulaciones y representantes.</p>
+        <a href="concursantes.html" class="gc-back">OPEN SECTION →</a>
+      </article>
+
+      <article class="gc-card">
+        <h2>INTERVIEWS</h2>
+        <p>Revisión y gestión de entrevistas enviadas por el equipo.</p>
+        <a href="entrevistas.html" class="gc-back">OPEN SECTION →</a>
+      </article>
+
+      <article class="gc-card">
+        <h2>VOTING & RESULTS</h2>
+        <p>Supervisión de votaciones y resultados oficiales.</p>
+        <a href="votaciones.html" class="gc-back">OPEN SECTION →</a>
+      </article>
+
+      <article class="gc-card">
+        <h2>GALAS</h2>
+        <p>Organización de etapas, fechas y galerías fotográficas.</p>
+        <a href="galas.html" class="gc-back">OPEN SECTION →</a>
+      </article>
+
+      <article class="gc-card">
+        <h2>SPONSORS</h2>
+        <p>Gestión de marcas, propuestas y acuerdos de patrocinio.</p>
+        <a href="patrocinadores.html" class="gc-back">OPEN SECTION →</a>
+      </article>
+
+      <article class="gc-card">
+        <h2>OUR TEAM</h2>
+        <p>Administración de cargos, colaboradores y permisos.</p>
+        <a href="equipo.html" class="gc-back">OPEN SECTION →</a>
+      </article>
+
+      <article class="gc-card">
+        <h2>NEWS</h2>
+        <p>Publicación de comunicados y novedades oficiales.</p>
+        <a href="noticias.html" class="gc-back">OPEN SECTION →</a>
+      </article>
+
+      <article class="gc-card">
+        <h2>CALENDAR</h2>
+        <p>Organización de fechas y actividades del certamen.</p>
+        <a href="calendario.html" class="gc-back">OPEN SECTION →</a>
+      </article>
+
+      <article class="gc-card">
+        <h2>HALL OF CROWNS</h2>
+        <p>Revisión del archivo histórico de ediciones.</p>
+        <a href="archivo.html" class="gc-back">OPEN SECTION →</a>
+      </article>
+
+    </section>
+
+    <a href="index.html" class="gc-back">← VOLVER AL SITIO PÚBLICO</a>
+
+  </main>
+
+  <footer class="gc-footer">
+    GLOBAL CROWNES © 2027 · ADMINISTRATION
+  </footer>
+
 </body>
 </html>
