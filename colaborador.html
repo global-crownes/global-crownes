@@ -1,26 +1,83 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel de colaboradores | GLOBAL CROWNES</title>
+  <title>Collaborator Panel | GLOBAL CROWNES</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>GLOBAL CROWNES</h1>
-  <h2>PANEL DE COLABORADORES</h2>
-  <p>Espacio privado de trabajo del equipo oficial.</p>
 
-  <nav>
-    <a href="entrevistas.html">Entrevistas</a>
-    <a href="concursantes.html">Concursantes</a>
-    <a href="patrocinadores.html">Patrocinadores</a>
-    <a href="noticias.html">Noticias</a>
-    <a href="calendario.html">Calendario</a>
-    <a href="equipo.html">Directorio interno</a>
-  </nav>
+  <header class="gc-header">
+    <a href="index.html" class="gc-logo">GLOBAL CROWNES</a>
+    <nav class="gc-nav">
+      <a href="index.html">Sitio público</a>
+      <a href="login.html">Cerrar sesión</a>
+    </nav>
+  </header>
 
-  <p>Las herramientas disponibles dependerán del cargo y los permisos asignados por la administración.</p>
+  <main class="gc-main">
 
-  <a href="index.html">Volver al inicio</a>
+    <section class="gc-heading">
+      <p>PRIVATE TEAM AREA</p>
+      <h1>COLLABORATOR PANEL</h1>
+      <p>GLOBAL CROWNES · TEAM MANAGEMENT</p>
+    </section>
+
+    <section class="gc-card">
+      <h2>WELCOME TO THE TEAM</h2>
+      <p>Desde este espacio podrás acceder a las herramientas habilitadas por la administración según tu cargo y tus permisos.</p>
+      <p>Las publicaciones y propuestas enviadas estarán sujetas a revisión y aprobación administrativa.</p>
+    </section>
+
+    <section class="gc-grid" style="margin-top:30px;">
+
+      <article class="gc-card">
+        <h2>INTERVIEWS</h2>
+        <p>Envío de entrevistas, fotografías y contenido editorial.</p>
+        <a href="entrevistas.html" class="gc-back">OPEN SECTION →</a>
+      </article>
+
+      <article class="gc-card">
+        <h2>ANNOUNCEMENTS</h2>
+        <p>Envío de propuestas para comunicados y presentaciones.</p>
+        <a href="noticias.html" class="gc-back">OPEN SECTION →</a>
+      </article>
+
+      <article class="gc-card">
+        <h2>SPONSORSHIP PROPOSALS</h2>
+        <p>Presentación de marcas interesadas en formar parte del certamen.</p>
+        <a href="patrocinadores.html" class="gc-back">OPEN SECTION →</a>
+      </article>
+
+      <article class="gc-card">
+        <h2>TEAM DIRECTORY</h2>
+        <p>Consulta los integrantes del equipo y sus responsabilidades.</p>
+        <a href="equipo.html" class="gc-back">OPEN SECTION →</a>
+      </article>
+
+      <article class="gc-card">
+        <h2>OFFICIAL CALENDAR</h2>
+        <p>Consulta las fechas y actividades programadas.</p>
+        <a href="calendario.html" class="gc-back">OPEN SECTION →</a>
+      </article>
+
+    </section>
+
+    <section class="gc-card" style="margin-top:30px;">
+      <h2>MY SUBMISSIONS</h2>
+      <p>Acá podrás consultar el estado de tus entrevistas, propuestas y contenidos enviados una vez que conectemos el sistema.</p>
+      <p>Estado: pendiente de conexión.</p>
+    </section>
+
+    <a href="index.html" class="gc-back">← VOLVER AL INICIO</a>
+
+  </main>
+
+  <footer class="gc-footer">
+    GLOBAL CROWNES © 2027 · COLLABORATOR AREA
+  </footer>
+
 </body>
 </html>
