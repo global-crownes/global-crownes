@@ -1,25 +1,56 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Acceso privado | GLOBAL CROWNES</title>
+  <title>Staff Access | GLOBAL CROWNES</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>GLOBAL CROWNES</h1>
-  <h2>ACCESO PRIVADO</h2>
-  <p>Panel exclusivo para administración y colaboradores.</p>
 
-  <form>
-    <label for="email">Correo electrónico</label>
-    <input type="email" id="email" required>
+  <header class="gc-header">
+    <a href="index.html" class="gc-logo">GLOBAL CROWNES</a>
+    <nav class="gc-nav">
+      <a href="index.html">Inicio</a>
+      <a href="equipo.html">Nuestro equipo</a>
+    </nav>
+  </header>
 
-    <label for="password">Contraseña</label>
-    <input type="password" id="password" required>
+  <main class="gc-main">
 
-    <button type="submit">Iniciar sesión</button>
-  </form>
+    <section class="gc-heading">
+      <p>PRIVATE AREA · AUTHORIZED PERSONNEL</p>
+      <h1>STAFF ACCESS</h1>
+      <p>GLOBAL CROWNES OFFICIAL MANAGEMENT</p>
+    </section>
 
-  <a href="index.html">Volver al inicio</a>
+    <section class="gc-card" style="max-width:550px;margin:auto;text-align:center;">
+      <h2>WELCOME BACK</h2>
+      <p>Acceso exclusivo para administración y colaboradores autorizados.</p>
+
+      <form class="gc-form" style="margin-top:30px;">
+        <label for="email">EMAIL ADDRESS</label>
+        <input type="email" id="email" placeholder="Tu correo electrónico">
+
+        <label for="password">PASSWORD</label>
+        <input type="password" id="password" placeholder="Tu contraseña">
+
+        <button type="button" class="gc-button">SIGN IN</button>
+      </form>
+
+      <p style="margin-top:25px;font-size:.8rem;">
+        ¿No tenés acceso? Contactá a la administración para recibir una invitación.
+      </p>
+    </section>
+
+    <a href="index.html" class="gc-back">← VOLVER AL INICIO</a>
+
+  </main>
+
+  <footer class="gc-footer">
+    GLOBAL CROWNES © 2027 · PRIVATE STAFF AREA
+  </footer>
+
 </body>
 </html>
