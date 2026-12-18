@@ -3,440 +3,291 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GLOBAL CROWNES | International Pageant</title>
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="GLOBAL CROWNES — Certamen internacional de edición y representación.">
+<title>GLOBAL CROWNES | Official Edition 2027</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
 :root {
-  --black: #08080c;
-  --panel: #111018;
-  --gold: #c9a45c;
-  --gold-light: #ead7a6;
-  --violet: #8060a8;
-  --white: #f8f5fa;
-  --muted: #aaa4b3;
+  --black:#09090d;
+  --panel:#121119;
+  --panel2:#191722;
+  --gold:#c9a45c;
+  --gold-light:#ead39a;
+  --violet:#8060a8;
+  --white:#f5f1e9;
+  --muted:#aaa5b0;
+  --border:rgba(201,164,92,.23);
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Montserrat',sans-serif;
+  line-height:1.6;
 }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--black);
-  color: var(--white);
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+.gold{color:var(--gold-light)}
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:10px;
+  font-weight:600;
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
+.section{padding:95px 0}
+.section-heading{text-align:center;margin-bottom:48px}
+.section-heading h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(35px,5vw,54px);
+  font-weight:500;
+  margin:10px 0;
 }
-
-.container {
-  width: min(1180px, 90%);
-  margin: auto;
+.section-heading p{color:var(--muted);font-size:13px}
+.line{
+  width:65px;height:1px;background:var(--gold);
+  margin:18px auto;
 }
 
 /* HEADER */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(8,8,12,.96);
-  border-bottom: 1px solid rgba(201,164,92,.3);
-  backdrop-filter: blur(12px);
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(9,9,13,.96);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(15px);
 }
-
-.navbar {
-  min-height: 86px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 25px;
+.header-inner{
+  min-height:82px;display:flex;align-items:center;
+  justify-content:space-between;gap:25px;
 }
-
-.logo {
-  color: var(--gold-light);
-  font-family: Georgia, serif;
-  font-size: 23px;
-  letter-spacing: 5px;
-  white-space: nowrap;
+.brand{display:flex;align-items:center;gap:12px}
+.brand-symbol{
+  color:var(--gold);font-size:34px;
+  font-family:'Cormorant Garamond',serif;
 }
-
-.logo small {
-  display: block;
-  text-align: center;
-  font-family: Arial, sans-serif;
-  font-size: 8px;
-  letter-spacing: 4px;
-  color: var(--muted);
+.brand-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;letter-spacing:3px;
 }
-
-nav {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 20px;
+.brand-name small{
+  display:block;font:8px 'Montserrat',sans-serif;
+  color:var(--gold);letter-spacing:4px;
 }
-
-nav a {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  color: #d6d0dc;
-  transition: .3s;
+nav{display:flex;align-items:center;gap:19px;flex-wrap:wrap}
+nav a{
+  font-size:9px;letter-spacing:1px;
+  text-transform:uppercase;color:#d5d0d8;
+  transition:.2s;
 }
-
-nav a:hover { color: var(--gold-light); }
+nav a:hover{color:var(--gold)}
+.menu-toggle{
+  display:none;background:none;border:1px solid var(--border);
+  color:var(--gold);padding:8px 12px;font-size:20px;
+}
 
 /* HERO */
-
-.hero {
-  min-height: 610px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 100px 20px;
+.hero{
+  min-height:650px;display:grid;place-items:center;
+  text-align:center;position:relative;overflow:hidden;
   background:
-    radial-gradient(ellipse at 50% 15%, rgba(128,96,168,.27), transparent 55%),
-    linear-gradient(180deg, #15111d 0%, #08080c 100%);
-  border-bottom: 1px solid rgba(201,164,92,.2);
+  radial-gradient(ellipse at 50% 45%,rgba(128,96,168,.20),transparent 48%),
+  linear-gradient(180deg,#0b0a10,#09090d);
 }
-
-.hero-content { max-width: 850px; }
-
-.crown-symbol {
-  color: var(--gold);
-  font-size: 55px;
-  margin-bottom: 18px;
+.hero:before,.hero:after{
+  content:"";position:absolute;width:400px;height:400px;
+  border:1px solid rgba(201,164,92,.10);
+  border-radius:50%;
 }
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
+.hero:after{width:520px;height:520px}
+.hero-content{position:relative;z-index:2;padding:70px 15px}
+.hero-crown{
+  font-family:'Cormorant Garamond',serif;
+  font-size:100px;color:var(--gold);
+  line-height:1;margin-bottom:20px;
+  text-shadow:0 0 35px rgba(201,164,92,.22);
 }
-
-.hero h1 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-  font-size: clamp(40px, 7vw, 82px);
-  letter-spacing: 8px;
-  color: var(--gold-light);
-  margin: 16px 0;
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(42px,8vw,82px);
+  font-weight:400;letter-spacing:8px;
 }
-
-.hero h2 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-  font-size: clamp(17px, 3vw, 25px);
-  letter-spacing: 4px;
-  color: white;
+.hero-subtitle{
+  color:var(--gold-light);letter-spacing:5px;
+  font-size:11px;margin-top:12px;
 }
-
-.hero p {
-  max-width: 620px;
-  margin: 24px auto 32px;
-  color: #c0b9c8;
-  font-size: 14px;
+.hero-description{
+  max-width:570px;margin:25px auto;
+  color:var(--muted);font-size:13px;
 }
-
-.gold-button {
-  display: inline-block;
-  border: 1px solid var(--gold);
-  padding: 13px 28px;
-  color: var(--gold-light);
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  transition: .3s;
+.button{
+  display:inline-block;border:1px solid var(--gold);
+  color:var(--gold-light);padding:13px 25px;
+  font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;transition:.25s;
+  background:transparent;
 }
-
-.gold-button:hover {
-  background: var(--gold);
-  color: var(--black);
-}
-
-/* SECTIONS */
-
-section {
-  padding: 85px 0;
-  border-bottom: 1px solid rgba(255,255,255,.06);
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 48px;
-}
-
-.section-heading h2 {
-  color: var(--gold-light);
-  font-family: Georgia, serif;
-  font-weight: normal;
-  font-size: clamp(27px, 4vw, 40px);
-  letter-spacing: 3px;
-  margin: 10px 0;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 13px;
-}
+.button:hover{background:var(--gold);color:#100e0a}
+.button-filled{background:var(--gold);color:#100e0a}
 
 /* EDITION */
-
-.edition {
-  background: linear-gradient(120deg, #15111c, #0b0a10);
+.edition-strip{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:#100f15;padding:28px 0;
+}
+.edition-inner{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap;
+}
+.edition-inner h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:500;
+}
+.edition-status{
+  color:var(--gold);font-size:9px;
+  letter-spacing:2px;text-transform:uppercase;
 }
 
-.edition-info {
-  text-align: center;
-  border: 1px solid rgba(201,164,92,.35);
-  max-width: 800px;
-  margin: auto;
-  padding: 38px 20px;
+/* CATEGORY */
+.category-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:25px;
 }
-
-.edition-info h3 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-  font-size: 32px;
-  color: var(--gold-light);
-  letter-spacing: 3px;
+.category-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:32px;text-align:center;position:relative;
 }
-
-.edition-info p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 10px;
+.category-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:39px;font-weight:500;color:var(--gold-light);
 }
-
-/* REPRESENTATIVES */
-
-.representatives {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 28px;
-}
-
-.representative {
-  background: linear-gradient(150deg, #17131f, #0e0d13);
-  border: 1px solid rgba(201,164,92,.35);
-  padding: 20px;
-  text-align: center;
-}
-
-.representative h3 {
-  font-family: Georgia, serif;
-  font-size: 32px;
-  font-weight: normal;
-  letter-spacing: 5px;
-  color: var(--gold-light);
-  margin: 20px 0 5px;
-}
-
-.representative .subtitle {
-  font-size: 10px;
-  color: var(--violet);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
-.photo-placeholder {
-  width: 100%;
-  aspect-ratio: 3 / 4;
+.category-card p{color:var(--muted);font-size:11px;margin:5px 0 20px}
+.representative-photo{
+  width:100%;height:340px;
+  border:1px solid rgba(201,164,92,.28);
   background:
-    linear-gradient(145deg, rgba(128,96,168,.15), transparent),
-    #191620;
-  border: 1px dashed rgba(201,164,92,.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 12px;
-  color: var(--gold);
+  radial-gradient(ellipse at center,rgba(128,96,168,.20),transparent 65%),
+  #0d0c12;
+  display:grid;place-items:center;
+  color:var(--gold);font-size:13px;
+  letter-spacing:2px;text-transform:uppercase;
 }
-
-.photo-placeholder span {
-  font-size: 38px;
-  font-weight: 200;
+.representative-info{padding-top:22px}
+.representative-info h4{
+  font-family:'Cormorant Garamond',serif;
+  font-size:27px;font-weight:500;
 }
+.representative-info p{color:var(--muted);font-size:11px}
 
-.photo-placeholder p {
-  color: #bcb3c4;
-  font-size: 11px;
-  letter-spacing: 1px;
+/* STAGES */
+.stages{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
 }
-
-.representative .description {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 10px;
+.stage{
+  border:1px solid var(--border);background:var(--panel);
+  padding:25px 14px;text-align:center;
 }
-
-/* GALA */
-
-.gala-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
+.stage-number{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--gold);font-size:34px;
 }
-
-.gala {
-  min-height: 155px;
-  padding: 23px 12px;
-  background: var(--panel);
-  border-top: 2px solid var(--gold);
-  text-align: center;
+.stage h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:500;margin:8px 0;
 }
+.stage p{font-size:10px;color:var(--muted)}
 
-.gala span {
-  display: block;
-  font-size: 10px;
-  color: var(--gold);
-  letter-spacing: 2px;
+/* CONTENT CARDS */
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
 }
-
-.gala h3 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-  font-size: 17px;
-  margin-top: 17px;
+.content-card{
+  background:var(--panel);border:1px solid var(--border);
+  padding:27px;min-height:180px;
 }
-
-/* FEATURE CARDS */
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+.content-card .symbol{font-size:25px;color:var(--gold)}
+.content-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:25px;font-weight:500;margin:10px 0;
 }
+.content-card p{font-size:11px;color:var(--muted)}
 
-.feature {
-  min-height: 185px;
-  background: var(--panel);
-  border: 1px solid rgba(201,164,92,.22);
-  padding: 28px;
-  transition: .3s;
+/* VOTING */
+.voting-panel{
+  max-width:760px;margin:auto;text-align:center;
+  background:linear-gradient(145deg,#17131f,#111017);
+  border:1px solid var(--border);padding:45px 30px;
 }
-
-.feature:hover {
-  border-color: var(--gold);
-  transform: translateY(-4px);
+.voting-panel h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:35px;font-weight:500;
 }
+.voting-panel p{font-size:12px;color:var(--muted);margin:12px auto 23px}
+.notice{font-size:10px;color:var(--gold-light)}
 
-.feature .number {
-  color: var(--violet);
-  font-size: 11px;
-  letter-spacing: 2px;
+/* TEAM AND SPONSORS */
+.placeholder-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
 }
-
-.feature h3 {
-  color: var(--gold-light);
-  font-family: Georgia, serif;
-  font-weight: normal;
-  font-size: 22px;
-  margin: 12px 0;
+.placeholder{
+  min-height:130px;border:1px solid var(--border);
+  background:var(--panel);display:grid;place-items:center;
+  text-align:center;color:var(--muted);
+  font-size:10px;letter-spacing:1px;padding:15px;
 }
-
-.feature p {
-  color: var(--muted);
-  font-size: 12px;
+.archive-banner{
+  text-align:center;background:#13111a;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:55px 20px;
 }
-
-/* FINAL BANNER */
-
-.banner {
-  text-align: center;
-  background:
-    radial-gradient(ellipse at center, rgba(128,96,168,.2), transparent 65%);
-}
-
-.banner h2 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-  color: var(--gold-light);
-  font-size: 34px;
-  letter-spacing: 4px;
-  margin: 12px 0;
-}
-
-.banner p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 25px;
+.archive-banner h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;font-weight:500;
 }
 
 /* FOOTER */
-
-footer {
-  padding: 55px 0 25px;
-  background: #050508;
-  border-top: 1px solid rgba(201,164,92,.35);
+footer{padding:55px 0 25px;background:#07070a}
+.footer-top{
+  display:flex;justify-content:space-between;
+  gap:30px;flex-wrap:wrap;padding-bottom:35px;
+}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:27px;letter-spacing:3px}
+.footer-top p{max-width:360px;color:var(--muted);font-size:11px;margin-top:10px}
+.footer-links{display:flex;gap:15px;flex-wrap:wrap}
+.footer-links a{font-size:10px;color:var(--muted)}
+.footer-bottom{
+  border-top:1px solid var(--border);padding-top:20px;
+  color:#77717c;font-size:9px;text-align:center;
 }
 
-.footer-content {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 35px;
+@media(max-width:900px){
+  nav{gap:12px}
+  nav a{font-size:8px}
+  .stages{grid-template-columns:repeat(3,1fr)}
 }
-
-footer h3 {
-  font-family: Georgia, serif;
-  font-weight: normal;
-  color: var(--gold-light);
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-footer p, footer a {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 9px;
-}
-
-footer a:hover { color: var(--gold); }
-
-.copyright {
-  text-align: center;
-  border-top: 1px solid rgba(255,255,255,.08);
-  padding-top: 22px;
-  margin-top: 40px;
-  color: #77717e;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-/* MOBILE */
-
-@media(max-width: 900px) {
-  .navbar {
-    flex-direction: column;
-    padding: 20px 0;
+@media(max-width:650px){
+  .header-inner{min-height:70px}
+  .menu-toggle{display:block}
+  nav{
+    display:none;position:absolute;top:70px;left:0;right:0;
+    background:#0c0b10;padding:22px;
+    border-bottom:1px solid var(--border);
+    flex-direction:column;align-items:flex-start;
   }
-
-  nav { justify-content: center; }
-
-  .gala-grid { grid-template-columns: repeat(2,1fr); }
-}
-
-@media(max-width: 600px) {
-  .representatives { grid-template-columns: 1fr; }
-  .feature-grid { grid-template-columns: 1fr; }
-  .footer-content { grid-template-columns: 1fr; }
-  .hero { min-height: 500px; }
-  .hero h1 { letter-spacing: 4px; }
-  nav { gap: 12px; }
-  nav a { font-size: 9px; }
+  nav.open{display:flex}
+  nav a{font-size:10px;padding:5px}
+  .category-grid{grid-template-columns:1fr}
+  .stages{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr}
+  .placeholder-grid{grid-template-columns:repeat(2,1fr)}
+  .section{padding:70px 0}
+  .representative-photo{height:290px}
 }
 </style>
 </head>
@@ -444,304 +295,321 @@ footer a:hover { color: var(--gold); }
 <body>
 
 <header>
-  <div class="container navbar">
-    <a href="#inicio" class="logo">
-      GLOBAL CROWNES
-      <small>INTERNATIONAL PAGEANT</small>
+  <div class="container header-inner">
+    <a href="#inicio" class="brand">
+      <span class="brand-symbol">♛</span>
+      <span class="brand-name">GLOBAL CROWNES<small>INTERNATIONAL PAGEANT</small></span>
     </a>
 
-    <nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+    <nav id="mainNav">
       <a href="#inicio">Inicio</a>
-      <a href="#edicion">Edición vigente</a>
       <a href="#concursantes">Concursantes</a>
       <a href="#galas">Galas</a>
       <a href="#entrevistas">Entrevistas</a>
       <a href="#votaciones">Votaciones</a>
       <a href="#resultados">Resultados</a>
+      <a href="#reglamento">Reglamento</a>
       <a href="#patrocinadores">Patrocinadores</a>
-      <a href="#equipo">Nuestro equipo</a>
+      <a href="#equipo">Equipo</a>
     </nav>
   </div>
 </header>
 
 <main>
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="hero-crown">♛</div>
+    <p class="eyebrow">The international pageant</p>
+    <h1>GLOBAL CROWNES</h1>
+    <p class="hero-subtitle">THE WORLD MEETS ON ONE STAGE</p>
+      <p class="hero-description">
+      Un escenario internacional donde la creatividad, la representación
+      y el talento de los editores se encuentran para dar vida a una nueva
+      experiencia de certamen.
+    </p>
+    <a class="button" href="#edicion">Descubrir la edición</a>
+  </div>
+</section>
 
-  <div class="hero" id="inicio">
-    <div class="hero-content">
-      <div class="crown-symbol">♛</div>
-      <div class="eyebrow">The world meets on one stage</div>
-      <h1>GLOBAL CROWNES</h1>
-      <h2>INTERNATIONAL PAGEANT</h2>
-      <p>
-        Un escenario internacional donde los países,
-        las culturas y las nuevas generaciones se unen
-        para escribir una historia.
-      </p>
-      <a href="#edicion" class="gold-button">Descubrir la edición</a>
+<section class="edition-strip" id="edicion">
+  <div class="container edition-inner">
+    <div>
+      <p class="eyebrow">Current official edition</p>
+      <h2>GLOBAL CROWNES <span class="gold">2027</span></h2>
+    </div>
+    <span class="edition-status">Edición vigente · 2027</span>
+  </div>
+</section>
+
+<section class="section" id="concursantes">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">The official representatives</p>
+      <h2>Conocé a nuestros <span class="gold">representantes</span></h2>
+      <div class="line"></div>
+      <p>Dos categorías independientes. Una misma plataforma internacional.</p>
+    </div>
+
+    <div class="category-grid">
+      <article class="category-card">
+        <p class="eyebrow">Category one</p>
+        <h3>MISS GLOBAL CROWNES</h3>
+        <p>Representación femenina</p>
+        <div class="representative-photo">Fotografía oficial</div>
+        <div class="representative-info">
+          <h4>Representante por anunciar</h4>
+          <p>País · Pendiente de publicación</p>
+        </div>
+      </article>
+
+      <article class="category-card">
+        <p class="eyebrow">Category two</p>
+        <h3>MR. GLOBAL CROWNES</h3>
+        <p>Representación masculina</p>
+        <div class="representative-photo">Fotografía oficial</div>
+        <div class="representative-info">
+          <h4>Representante por anunciar</h4>
+          <p>País · Pendiente de publicación</p>
+        </div>
+      </article>
     </div>
   </div>
+</section>
 
-  <section class="edition" id="edicion">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Una nueva historia comienza</div>
-        <h2>EDICIÓN VIGENTE</h2>
-        <p>El comienzo de una nueva temporada internacional.</p>
-      </div>
-
-      <div class="edition-info">
-        <div class="eyebrow">Temporada oficial</div>
-        <h3>GLOBAL CROWNES 2027</h3>
-        <p>MISS &amp; MR · INTERNATIONAL EDITION</p>
-      </div>
+<section class="section" id="galas">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">The competition</p>
+      <h2>Etapas del <span class="gold">certamen</span></h2>
+      <div class="line"></div>
+      <p>Cinco instancias oficiales para definir a los representantes de la edición.</p>
     </div>
-  </section>
 
-  <section id="concursantes">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Representación internacional</div>
-        <h2>NUESTROS REPRESENTANTES</h2>
-        <p>Dos categorías. Una misma plataforma internacional.</p>
-      </div>
-
-      <div class="representatives">
-
-        <article class="representative">
-          <div class="photo-placeholder">
-            <span>＋</span>
-            <p>FOTOGRAFÍA OFICIAL</p>
-          </div>
-          <h3>MISS</h3>
-          <div class="subtitle">Categoría femenina</div>
-          <p class="description">
-            Espacio reservado para nombre, país y presentación
-            de la representante.
-          </p>
-        </article>
-
-        <article class="representative">
-          <div class="photo-placeholder">
-            <span>＋</span>
-            <p>FOTOGRAFÍA OFICIAL</p>
-          </div>
-          <h3>MR.</h3>
-          <div class="subtitle">Categoría masculina</div>
-          <p class="description">
-            Espacio reservado para nombre, país y presentación
-            del representante.
-          </p>
-        </article>
-
-      </div>
+    <div class="stages">
+      <article class="stage">
+        <div class="stage-number">01</div>
+        <h3>Preliminar</h3>
+        <p>Evaluación privada del jurado y selección de semifinalistas.</p>
+      </article>
+      <article class="stage">
+        <div class="stage-number">02</div>
+        <h3>Traje típico</h3>
+        <p>Identidad cultural, creatividad y representación.</p>
+      </article>
+      <article class="stage">
+        <div class="stage-number">03</div>
+        <h3>Presentación</h3>
+        <p>Etapa de traje de baño con criterios de presentación y evaluación respetuosos.</p>
+      </article>
+      <article class="stage">
+        <div class="stage-number">04</div>
+        <h3>Preguntas</h3>
+        <p>Expresión, conocimiento y capacidad de reflexión.</p>
+      </article>
+      <article class="stage">
+        <div class="stage-number">05</div>
+        <h3>Gala final</h3>
+        <p>Última instancia y anuncio de los ganadores.</p>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="galas">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">El camino hacia la corona</div>
-        <h2>ETAPAS DEL CERTAMEN</h2>
-        <p>Cinco galas que forman parte de la competencia.</p>
-      </div>
-
-      <div class="gala-grid">
-        <div class="gala">
-          <span>ETAPA 01</span>
-          <h3>Gala preliminar</h3>
-        </div>
-        <div class="gala">
-          <span>ETAPA 02</span>
-          <h3>Traje típico</h3>
-        </div>
-        <div class="gala">
-          <span>ETAPA 03</span>
-          <h3>Traje de baño</h3>
-        </div>
-        <div class="gala">
-          <span>ETAPA 04</span>
-          <h3>Preguntas</h3>
-        </div>
-        <div class="gala">
-          <span>ETAPA 05</span>
-          <h3>Gala final</h3>
-        </div>
-      </div>
+<section class="section" id="entrevistas">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Get to know them</p>
+      <h2>Entrevistas <span class="gold">oficiales</span></h2>
+      <div class="line"></div>
+      <p>Historias, ideas y experiencias de quienes forman parte del certamen.</p>
     </div>
-  </section>
-
-  <section id="entrevistas">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Más allá del escenario</div>
-        <h2>ENTREVISTAS</h2>
-        <p>Conocé las historias, ideas y perspectivas de cada representante.</p>
-      </div>
-
-      <div class="feature-grid">
-        <article class="feature">
-          <div class="number">01 / PERFILES</div>
-          <h3>Historias individuales</h3>
-          <p>Un espacio para conocer a cada concursante.</p>
-        </article>
-        <article class="feature">
-          <div class="number">02 / VOCES</div>
-          <h3>Entrevistas oficiales</h3>
-          <p>Conversaciones y respuestas de nuestros representantes.</p>
-        </article>
-        <article class="feature">
-          <div class="number">03 / ACTUALIDAD</div>
-          <h3>Novedades</h3>
-          <p>Noticias y contenidos de la edición vigente.</p>
-        </article>
-      </div>
+    <div class="cards">
+      <article class="content-card">
+        <div class="symbol">✦</div>
+        <h3>Voces internacionales</h3>
+        <p>Un espacio para conocer a cada participante más allá de su presentación.</p>
+      </article>
+      <article class="content-card">
+        <div class="symbol">✧</div>
+        <h3>Entrevistas especiales</h3>
+        <p>Contenido editorial publicado por el equipo oficial.</p>
+      </article>
+      <article class="content-card">
+        <div class="symbol">♛</div>
+        <h3>Edición 2027</h3>
+        <p>Las entrevistas se incorporarán a medida que sean aprobadas y publicadas.</p>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="votaciones">
-    <div class="container banner">
-      <div class="eyebrow">Tu participación cuenta</div>
-      <h2>DUelo DE VOTOS</h2>
-      <p>Apoyá a tus representantes favoritos durante las galas habilitadas.</p>
-      <a href="#resultados" class="gold-button">Consultar votaciones</a>
+<section class="section" id="votaciones">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Your voice matters</p>
+      <h2>Duelo de <span class="gold">votos</span></h2>
+      <div class="line"></div>
     </div>
-  </section>
-
-  <section id="resultados">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">El camino hacia la corona</div>
-        <h2>RESULTADOS OFICIALES</h2>
-        <p>Porcentajes y cantidades de votos de cada categoría.</p>
-      </div>
-
-      <div class="feature-grid">
-        <article class="feature">
-          <div class="number">MISS</div>
-          <h3>Resultados MISS</h3>
-          <p>Espacio reservado para resultados oficiales.</p>
-        </article>
-        <article class="feature">
-          <div class="number">MR.</div>
-          <h3>Resultados MR.</h3>
-          <p>Espacio reservado para resultados oficiales.</p>
-        </article>
-        <article class="feature">
-          <div class="number">HISTORIAL</div>
-          <h3>Clasificaciones</h3>
-          <p>Seguimiento de las etapas del certamen.</p>
-        </article>
-      </div>
+    <div class="voting-panel">
+      <p class="eyebrow">Official public voting</p>
+      <h3>Tu voto forma parte del certamen</h3>
+      <p>
+        Las votaciones públicas estarán habilitadas en las etapas oficiales
+        correspondientes. MISS y MR tendrán votaciones independientes.
+      </p>
+      <span class="notice">Las votaciones todavía no están habilitadas.</span>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="patrocinadores">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Nuestros aliados</div>
-        <h2>PATROCINADORES OFICIALES</h2>
-        <p>Marcas y organizaciones que acompañan esta edición.</p>
-      </div>
-
-      <div class="feature-grid">
-        <article class="feature">
-          <div class="number">01</div>
-          <h3>Patrocinador principal</h3>
-          <p>Espacio reservado para identidad y presentación.</p>
-        </article>
-        <article class="feature">
-          <div class="number">02</div>
-          <h3>Patrocinador oro</h3>
-          <p>Espacio reservado para identidad y presentación.</p>
-        </article>
-        <article class="feature">
-          <div class="number">03</div>
-          <h3>Socio oficial</h3>
-          <p>Espacio reservado para identidad y presentación.</p>
-        </article>
-      </div>
+<section class="section" id="resultados">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">The final decision</p>
+      <h2>Resultados <span class="gold">oficiales</span></h2>
+      <div class="line"></div>
+      <p>Los resultados se publicarán una vez validados por la organización.</p>
     </div>
-  </section>
-
-  <section id="equipo">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Detrás de cada edición</div>
-        <h2>NUESTRO EQUIPO</h2>
-        <p>Las personas que hacen posible GLOBAL CROWNES.</p>
-      </div>
-
-      <div class="feature-grid">
-        <article class="feature">
-          <div class="number">STAFF</div>
-          <h3>Presentadores</h3>
-          <p>Espacio para fotografías, nombres y descripciones.</p>
-        </article>
-        <article class="feature">
-          <div class="number">STAFF</div>
-          <h3>Entrevistadores</h3>
-          <p>Espacio para fotografías, nombres y descripciones.</p>
-        </article>
-        <article class="feature">
-          <div class="number">DIRECCIÓN</div>
-          <h3>Creadores y líderes</h3>
-          <p>Espacio para fotografías, nombres y descripciones.</p>
-        </article>
-      </div>
+    <div class="category-grid">
+      <article class="content-card">
+        <p class="eyebrow">Miss category</p>
+        <h3>MISS + País</h3>
+        <p>Ganadora oficial de GLOBAL CROWNES 2027.</p>
+      </article>
+      <article class="content-card">
+        <p class="eyebrow">Mr category</p>
+        <h3>MR. + País</h3>
+        <p>Ganador oficial de GLOBAL CROWNES 2027.</p>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="historia">
-    <div class="container banner">
-      <div class="eyebrow">Nuestra trayectoria</div>
-      <h2>SALÓN DE LAS CORONAS</h2>
-      <p>Un lugar para preservar la historia de cada edición y sus ganadores.</p>
-      <a href="#reglamento" class="gold-button">Conocer el certamen</a>
+<section class="section" id="reglamento">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Official information</p>
+      <h2>Reglamento del <span class="gold">certamen</span></h2>
+      <div class="line"></div>
     </div>
-  </section>
-
-  <section id="reglamento">
-    <div class="container banner">
-      <div class="eyebrow">Información institucional</div>
-      <h2>REGLAMENTO OFICIAL</h2>
-      <p>Normas, condiciones y etapas de participación.</p>
-      <a href="#inicio" class="gold-button">Volver al inicio</a>
+    <div class="cards">
+      <article class="content-card">
+        <div class="symbol">01</div>
+        <h3>Participación</h3>
+        <p>Condiciones de inscripción, representación y permanencia en la edición.</p>
+      </article>
+      <article class="content-card">
+        <div class="symbol">02</div>
+        <h3>Evaluación</h3>
+        <p>Criterios de jurado, etapas oficiales y sistema de puntuación.</p>
+      </article>
+      <article class="content-card">
+        <div class="symbol">03</div>
+        <h3>Votaciones</h3>
+        <p>Normas de participación pública, plazos y validación de resultados.</p>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
+<section class="section" id="patrocinadores">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Our partners</p>
+      <h2>Patrocinadores <span class="gold">oficiales</span></h2>
+      <div class="line"></div>
+      <p>Marcas y colaboradores que acompañan la edición vigente.</p>
+    </div>
+    <div class="placeholder-grid">
+      <div class="placeholder">MAIN SPONSOR</div>
+      <div class="placeholder">GOLD SPONSOR</div>
+      <div class="placeholder">OFFICIAL PARTNER</div>
+      <div class="placeholder">OFFICIAL PARTNER</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="equipo">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Behind the crown</p>
+      <h2>Nuestro <span class="gold">equipo</span></h2>
+      <div class="line"></div>
+      <p>Las personas responsables de organizar y desarrollar GLOBAL CROWNES.</p>
+    </div>
+    <div class="placeholder-grid">
+      <div class="placeholder">DIRECCIÓN GENERAL</div>
+      <div class="placeholder">DIRECCIÓN CREATIVA</div>
+      <div class="placeholder">COORDINACIÓN</div>
+      <div class="placeholder">COMUNICACIÓN</div>
+    </div>
+  </div>
+</section>
+
+<section class="archive-banner" id="archivo">
+  <p class="eyebrow">Our legacy</p>
+  <h2>Salón de las <span class="gold">coronas</span></h2>
+  <p style="color:var(--muted);font-size:12px;margin:12px auto 22px">
+    Un archivo dedicado a las ediciones anteriores y a sus representantes.
+  </p>
+  <a class="button" href="#edicion">Explorar GLOBAL CROWNES</a>
+</section>
+
+<section class="section" id="patrocinadores-anteriores">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Our history</p>
+      <h2>Patrocinadores <span class="gold">anteriores</span></h2>
+      <div class="line"></div>
+      <p>Un reconocimiento a quienes acompañaron ediciones pasadas.</p>
+    </div>
+    <div class="placeholder-grid">
+      <div class="placeholder">ARCHIVO DE PATROCINADORES</div>
+      <div class="placeholder">ARCHIVO DE PATROCINADORES</div>
+      <div class="placeholder">ARCHIVO DE PATROCINADORES</div>
+      <div class="placeholder">ARCHIVO DE PATROCINADORES</div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="container">
-    <div class="footer-content">
+    <div class="footer-top">
       <div>
-        <h3>GLOBAL CROWNES</h3>
-        <p>International Pageant.</p>
-        <p>Una plataforma internacional de cultura, representación y participación.</p>
+        <div class="footer-brand">GLOBAL CROWNES</div>
+        <p>Un escenario internacional. Una comunidad creativa. Una nueva historia por escribir.</p>
       </div>
-
-      <div>
-        <h3>NAVEGACIÓN</h3>
+      <div class="footer-links">
         <a href="#inicio">Inicio</a>
         <a href="#concursantes">Concursantes</a>
-        <a href="#galas">Galas</a>
-        <a href="#resultados">Resultados</a>
-      </div>
-
-      <div>
-        <h3>INFORMACIÓN</h3>
         <a href="#reglamento">Reglamento</a>
-        <a href="#patrocinadores">Patrocinadores</a>
-        <a href="#equipo">Nuestro equipo</a>
-        <a href="#historia">Salón de las coronas</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#archivo">Archivo</a>
       </div>
     </div>
-
-    <div class="copyright">
-      GLOBAL CROWNES © 2027 · TODOS LOS DERECHOS RESERVADOS
+    <div class="footer-bottom">
+      © 2027 GLOBAL CROWNES · INTERNATIONAL PAGEANT · Todos los derechos reservados.
     </div>
   </div>
 </footer>
+
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+menuToggle.addEventListener('click', () => {
+  mainNav.classList.toggle('open');
+});
+
+mainNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+  });
+});
+</script>
 
 </body>
 </html>
