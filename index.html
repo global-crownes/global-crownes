@@ -80,6 +80,9 @@
         linear-gradient(0deg,rgba(0,0,0,.85),transparent 75%),
         linear-gradient(135deg,#171522,#343044,#111018);
       transition:.4s;
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
     }
 
     .category-card:hover {
@@ -155,7 +158,9 @@
 
     <section class="category-section">
 
-      <article class="category-card">
+      <article class="category-card"
+        style="background-image: linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.10)), url('global-crownes-miss-muestra.png');">
+
         <div>
           <h2>MISS</h2>
           <p>GLOBAL CROWNES</p>
@@ -163,7 +168,9 @@
         </div>
       </article>
 
-      <article class="category-card">
+      <article class="category-card"
+        style="background-image: linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.10)), url('global-crownes-mr-muestra.png');">
+
         <div>
           <h2>MR</h2>
           <p>GLOBAL CROWNES</p>
@@ -175,11 +182,13 @@
 
     <section class="home-welcome">
       <h2>WELCOME TO GLOBAL CROWNES</h2>
+
       <p>
         Una plataforma internacional dedicada a la creatividad,
         la edición y la representación. Una nueva historia comienza
         con nuestra primera edición.
       </p>
+
       <a href="previa.html" class="gc-button">THE EXCLUSIVE PREVIEW</a>
     </section>
 
