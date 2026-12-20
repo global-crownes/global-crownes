@@ -4,125 +4,184 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GLOBAL CROWNES 2027 - Official International Editorial Competition">
   <title>GLOBAL CROWNES | Official Website</title>
   <link rel="stylesheet" href="styles.css">
 
   <style>
-    body { background:#09090D; }
+    body {
+      background-color: #09090D;
+    }
 
     .home-hero {
-      min-height:90vh;
-      position:relative;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
+      min-height: 90vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       background:
         linear-gradient(rgba(5,5,10,.25),rgba(5,5,10,.65)),
         url('portada-global-crownes.png') center/cover no-repeat;
-      padding:120px 20px 70px;
+      padding: 120px 20px 70px;
     }
 
     .home-header {
-      position:absolute;
-      top:0;
-      left:0;
-      width:100%;
-      z-index:5;
-      background:rgba(5,5,10,.55);
-      backdrop-filter:blur(8px);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 5;
+      background: rgba(5,5,10,.75);
+      backdrop-filter: blur(8px);
+    }
+
+    .home-header .gc-header {
+      flex-wrap: wrap;
     }
 
     .home-title {
-      color:#fff;
-      font-size:clamp(3.5rem,9vw,8rem);
-      line-height:.9;
-      letter-spacing:5px;
-      text-shadow:0 5px 25px #000;
+      color: #fff;
+      font-size: clamp(3.5rem,9vw,8rem);
+      line-height: .9;
+      letter-spacing: 5px;
+      text-shadow: 0 5px 25px #000;
     }
 
     .home-crown {
-      color:#C9A45C;
-      font-size:3rem;
-      margin-bottom:15px;
+      color: #C9A45C;
+      font-size: 3rem;
+      margin-bottom: 15px;
     }
 
     .home-edition {
-      color:#EAD39A;
-      letter-spacing:7px;
-      margin-top:28px;
-      font-size:.9rem;
+      color: #EAD39A;
+      letter-spacing: 7px;
+      margin-top: 28px;
+      font-size: .9rem;
     }
 
     .home-motto {
-      color:#fff;
-      letter-spacing:4px;
-      margin-top:25px;
-      font-size:.75rem;
+      color: #fff;
+      letter-spacing: 4px;
+      margin-top: 25px;
+      font-size: .75rem;
     }
 
     .category-section {
-      width:90%;
-      max-width:1500px;
-      margin:60px auto;
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:25px;
+      width: 90%;
+      max-width: 1500px;
+      margin: 60px auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
     }
 
     .category-card {
-      min-height:390px;
-      display:flex;
-      align-items:flex-end;
-      padding:40px;
-      border:1px solid rgba(201,164,92,.7);
+      min-height: 390px;
+      display: flex;
+      align-items: flex-end;
+      padding: 40px;
+      border: 1px solid rgba(201,164,92,.7);
       background:
         linear-gradient(0deg,rgba(0,0,0,.85),transparent 75%),
         linear-gradient(135deg,#171522,#343044,#111018);
-      transition:.4s;
-      background-size:cover;
-      background-position:center;
-      background-repeat:no-repeat;
+      transition: .4s;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
 
     .category-card:hover {
-      transform:translateY(-6px);
-      border-color:#EAD39A;
+      transform: translateY(-6px);
+      border-color: #EAD39A;
     }
 
     .category-card h2 {
-      color:#fff;
-      font-size:3.5rem;
+      color: #fff;
+      font-size: 3.5rem;
     }
 
     .category-card p {
-      color:#EAD39A;
-      letter-spacing:2px;
-      font-size:.8rem;
+      color: #EAD39A;
+      letter-spacing: 2px;
+      font-size: .8rem;
     }
 
     .category-link {
-      display:inline-block;
-      margin-top:15px;
-      color:#C9A45C;
-      letter-spacing:2px;
-      font-size:.75rem;
+      display: inline-block;
+      margin-top: 15px;
+      color: #C9A45C;
+      letter-spacing: 2px;
+      font-size: .75rem;
     }
 
     .home-welcome {
-      text-align:center;
-      padding:55px 20px;
+      text-align: center;
+      padding: 55px 20px;
     }
 
     .home-welcome p {
-      max-width:700px;
-      margin:15px auto;
+      max-width: 700px;
+      margin: 15px auto;
     }
 
-    @media(max-width:750px) {
-      .category-section { grid-template-columns:1fr; }
-      .category-card { min-height:300px; }
-      .home-edition { letter-spacing:3px; }
+    .home-sections {
+      width: 90%;
+      max-width: 1200px;
+      margin: 40px auto 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 18px;
+    }
+
+    .home-section-card {
+      background: #13121A;
+      border: 1px solid rgba(201,164,92,.2);
+      padding: 25px;
+      text-align: center;
+      transition: .3s ease;
+    }
+
+    .home-section-card:hover {
+      border-color: #C9A45C;
+      transform: translateY(-4px);
+    }
+
+    .home-section-card h3 {
+      color: #EAD39A;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .home-section-card p {
+      font-size: .8rem;
+      margin-bottom: 12px;
+    }
+
+    .home-section-card a {
+      color: #C9A45C;
+      font-size: .75rem;
+      letter-spacing: 1px;
+    }
+
+    @media(max-width: 750px) {
+      .category-section {
+        grid-template-columns: 1fr;
+      }
+
+      .category-card {
+        min-height: 300px;
+      }
+
+      .home-edition {
+        letter-spacing: 3px;
+      }
+
+      .home-header .gc-nav {
+        justify-content: center;
+        gap: 12px;
+      }
     }
   </style>
 </head>
@@ -137,9 +196,15 @@
         <a href="index.html">Inicio</a>
         <a href="concursantes.html">Concursantes</a>
         <a href="entrevistas.html">Entrevistas</a>
+        <a href="votaciones.html">Votaciones</a>
+        <a href="resultados.html">Resultados</a>
         <a href="galas.html">Galas</a>
+        <a href="reglamento.html">Reglamento</a>
+        <a href="patrocinadores.html">Patrocinadores</a>
+        <a href="archivo.html">Archivo</a>
         <a href="noticias.html">Noticias</a>
         <a href="calendario.html">Calendario</a>
+        <a href="inscripcion.html">Inscripciones</a>
         <a href="login.html">Staff</a>
       </nav>
     </header>
@@ -190,6 +255,76 @@
       </p>
 
       <a href="previa.html" class="gc-button">THE EXCLUSIVE PREVIEW</a>
+    </section>
+
+    <section class="home-sections">
+
+      <article class="home-section-card">
+        <h3>THE INTERVIEWS</h3>
+        <p>Conocé las historias de nuestras categorías.</p>
+        <a href="entrevistas.html">EXPLORE →</a>
+      </article>
+
+      <article class="home-section-card">
+        <h3>OFFICIAL VOTING</h3>
+        <p>Accedé a las votaciones oficiales.</p>
+        <a href="votaciones.html">EXPLORE →</a>
+      </article>
+
+      <article class="home-section-card">
+        <h3>OFFICIAL RESULTS</h3>
+        <p>Consultá los resultados del certamen.</p>
+        <a href="resultados.html">EXPLORE →</a>
+      </article>
+
+      <article class="home-section-card">
+        <h3>THE GALAS</h3>
+        <p>Descubrí las cinco etapas oficiales.</p>
+        <a href="galas.html">EXPLORE →</a>
+      </article>
+
+      <article class="home-section-card">
+        <h3>REGULATIONS</h3>
+        <p>Conocé las normas de participación.</p>
+        <a href="reglamento.html">EXPLORE →</a>
+      </article>
+
+      <article class="home-section-card">
+        <h3>OUR SPONSORS</h3>
+        <p>Conocé las marcas que acompañan el proyecto.</p>
+        <a href="patrocinadores.html">EXPLORE →</a>
+      </article>
+
+      <article class="home-section-card">
+        <h3>HALL OF CROWNS</h3>
+        <p>Un espacio para recordar las ediciones.</p>
+        <a href="archivo.html">EXPLORE →</a>
+      </article>
+
+      <article class="home-section-card">
+        <h3>OFFICIAL NEWS</h3>
+        <p>Las novedades y comunicados oficiales.</p>
+        <a href="noticias.html">EXPLORE →</a>
+      </article>
+
+      <article class="home-section-card">
+        <h3>OFFICIAL CALENDAR</h3>
+        <p>Consultá las fechas importantes.</p>
+        <a href="calendario.html">EXPLORE →</a>
+      </article>
+
+      <article class="home-section-card">
+        <h3>REGISTRATION</h3>
+        <p>Conocé el espacio de inscripción.</p>
+        <a href="inscripcion.html">EXPLORE →</a>
+      </article>
+
+      <article class="home-section-card">
+        <h3>STAFF ACCESS</h3>
+        <p>Acceso privado para el equipo.</p>
+        <a href="login.html">ACCESS →</a>
+      </article>
+
     </section>
 
   </main>
