@@ -31,8 +31,8 @@
       top: 0;
       left: 0;
       width: 100%;
-      z-index: 5;
-      background: rgba(5,5,10,.75);
+      z-index: 100;
+      background: rgba(5,5,10,.85);
       backdrop-filter: blur(8px);
     }
 
@@ -165,7 +165,29 @@
       letter-spacing: 1px;
     }
 
+    /* BOTÓN DEL MENÚ MÓVIL */
+
+    .mobile-menu-button {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(201,164,92,.65);
+      color: #EAD39A;
+      width: 44px;
+      height: 40px;
+      font-size: 25px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: .3s;
+    }
+
+    .mobile-menu-button:hover {
+      background: rgba(201,164,92,.12);
+      border-color: #EAD39A;
+    }
+
     @media(max-width: 750px) {
+
       .category-section {
         grid-template-columns: 1fr;
       }
@@ -178,11 +200,78 @@
         letter-spacing: 3px;
       }
 
+      /* ENCABEZADO MÓVIL */
+
+      .home-header .gc-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 5%;
+        position: relative;
+      }
+
+      .home-header .gc-logo {
+        font-size: 1.25rem;
+        letter-spacing: 2px;
+      }
+
+      .mobile-menu-button {
+        display: flex;
+        flex-shrink: 0;
+      }
+
+      /* MENÚ CERRADO POR DEFECTO */
+
       .home-header .gc-nav {
-        justify-content: center;
-        gap: 12px;
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0;
+        padding: 12px 20px 20px;
+        background: rgba(9,9,13,.98);
+        border-top: 1px solid rgba(201,164,92,.3);
+        border-bottom: 1px solid rgba(201,164,92,.4);
+        box-shadow: 0 12px 25px rgba(0,0,0,.5);
+      }
+
+      /* MENÚ ABIERTO */
+
+      .home-header .gc-nav.is-open {
+        display: flex;
+      }
+
+      .home-header .gc-nav a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 11px 5px;
+        border-bottom: 1px solid rgba(201,164,92,.10);
+        font-size: .75rem;
+        letter-spacing: 2px;
+      }
+
+      .home-header .gc-nav a:last-child {
+        border-bottom: none;
+      }
+
+      .home-hero {
+        min-height: 90vh;
+        padding: 120px 20px 70px;
       }
     }
+
+    @media(min-width: 751px) {
+      .mobile-menu-button {
+        display: none !important;
+      }
+    }
+
   </style>
 </head>
 
@@ -190,9 +279,20 @@
 
   <div class="home-header">
     <header class="gc-header">
+
       <a href="index.html" class="gc-logo">♛ GLOBAL CROWNES</a>
 
-      <nav class="gc-nav">
+      <button
+        class="mobile-menu-button"
+        id="mobileMenuButton"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mainNavigation">
+        ☰
+      </button>
+
+      <nav class="gc-nav" id="mainNavigation">
         <a href="index.html">Inicio</a>
         <a href="concursantes.html">Concursantes</a>
         <a href="entrevistas.html">Entrevistas</a>
@@ -207,6 +307,7 @@
         <a href="inscripcion.html">Inscripciones</a>
         <a href="login.html">Staff</a>
       </nav>
+
     </header>
   </div>
 
@@ -332,6 +433,41 @@
   <footer class="gc-footer">
     GLOBAL CROWNES © 2027 · OFFICIAL WEBSITE
   </footer>
+
+  <script>
+    const menuButton = document.getElementById('mobileMenuButton');
+    const navigation = document.getElementById('mainNavigation');
+
+    menuButton.addEventListener('click', function() {
+      const isOpen = navigation.classList.toggle('is-open');
+
+      menuButton.setAttribute('aria-expanded', isOpen);
+      menuButton.setAttribute(
+        'aria-label',
+        isOpen ? 'Cerrar menú' : 'Abrir menú'
+      );
+
+      menuButton.textContent = isOpen ? '✕' : '☰';
+    });
+
+    navigation.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        navigation.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Abrir menú');
+        menuButton.textContent = '☰';
+      });
+    });
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        navigation.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Abrir menú');
+        menuButton.textContent = '☰';
+      }
+    });
+  </script>
 
 </body>
 </html>
