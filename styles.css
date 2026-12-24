@@ -1,653 +1,703 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
-
-/* =========================================
-   GLOBAL CROWNES · IDENTIDAD VISUAL
-========================================= */
-
-:root {
-  --black: #09090D;
-  --panel: #13121A;
-  --panel-light: #1B1823;
-  --violet: #8060A8;
-  --violet-light: #A78BC9;
-  --gold: #C9A45C;
-  --gold-light: #EAD39A;
-  --white: #F5F2F7;
-  --muted: #AAA4B3;
-
-  --border-gold: rgba(201,164,92,.22);
-  --border-violet: rgba(128,96,168,.25);
-
-  --font-title: 'Cormorant Garamond', serif;
-  --font-body: 'Montserrat', sans-serif;
-
-  --transition: .3s ease;
-  --content-width: 1200px;
-}
-
-/* =========================================
-   RESET GENERAL
-========================================= */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 30px;
-}
-
-body {
-  min-height: 100vh;
-  overflow-x: hidden;
-
-  background-color: var(--black);
-
-  background-image:
-    radial-gradient(
-      ellipse at 0% 0%,
-      rgba(128,96,168,.24),
-      transparent 38%
-    ),
-    radial-gradient(
-      ellipse at 100% 15%,
-      rgba(128,96,168,.20),
-      transparent 35%
-    ),
-    radial-gradient(
-      ellipse at 50% 100%,
-      rgba(75,35,100,.18),
-      transparent 42%
-    );
-
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 300;
-  line-height: 1.7;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: var(--transition);
-}
-
-a:hover {
-  color: var(--gold-light);
-}
-
-::selection {
-  background: var(--violet);
-  color: var(--white);
-}
-
-/* =========================================
-   TIPOGRAFÍA
-========================================= */
-
-h1,
-h2,
-h3,
-h4,
-h5 {
-  font-family: var(--font-title);
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: 2px;
-}
-
-h1 {
-  color: var(--gold);
-  font-size: clamp(2.5rem, 7vw, 5rem);
-}
-
-h2 {
-  color: var(--gold-light);
-  font-size: clamp(2rem, 5vw, 3.5rem);
-}
-
-h3 {
-  color: var(--gold-light);
-  font-size: clamp(1.5rem, 3vw, 2.3rem);
-}
-
-h4 {
-  color: var(--gold);
-}
-
-p {
-  color: var(--muted);
-}
-
-/* =========================================
-   ENCABEZADO Y NAVEGACIÓN
-========================================= */
-
-.gc-header {
-  position: relative;
-  z-index: 20;
-
-  width: 100%;
-  min-height: 85px;
-  padding: 22px 6%;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-
-  background: rgba(9,9,13,.82);
-  border-bottom: 1px solid var(--border-gold);
-
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.gc-logo {
-  flex-shrink: 0;
-
-  color: var(--gold);
-  font-family: var(--font-title);
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
-  font-weight: 600;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-}
-
-.gc-logo:hover {
-  color: var(--gold-light);
-}
-
-.gc-nav {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 12px 25px;
-}
-
-.gc-nav a {
-  position: relative;
-
-  color: var(--white);
-  font-size: .7rem;
-  font-weight: 500;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-}
-
-.gc-nav a::after {
-  content: "";
-
-  position: absolute;
-  bottom: -6px;
-  left: 0;
-
-  width: 0;
-  height: 1px;
-
-  background: var(--gold);
-  transition: var(--transition);
-}
-
-.gc-nav a:hover {
-  color: var(--gold);
-}
-
-.gc-nav a:hover::after {
-  width: 100%;
-}
-
-/* =========================================
-   CONTENIDO PRINCIPAL
-========================================= */
-
-.gc-main {
-  width: min(var(--content-width), 90%);
-  min-height: 55vh;
-
-  margin: 0 auto;
-  padding: 85px 0;
-}
-
-.gc-heading {
-  max-width: 850px;
-  margin: 0 auto 60px;
-
-  text-align: center;
-}
-
-.gc-heading h1 {
-  margin-bottom: 15px;
-}
-
-.gc-heading p {
-  margin-top: 12px;
-
-  color: var(--muted);
-  font-size: .75rem;
-  font-weight: 400;
-  letter-spacing: 2px;
-  line-height: 1.9;
-  text-transform: uppercase;
-}
-
-.gc-heading::after {
-  content: "";
-
-  display: block;
-
-  width: 75px;
-  height: 2px;
-
-  margin: 28px auto 0;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--gold),
-    transparent
-  );
-}
-
-/* =========================================
-   BOTONES
-========================================= */
-
-.gc-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 46px;
-  padding: 13px 30px;
-
-  background: linear-gradient(
-    135deg,
-    var(--gold),
-    var(--gold-light)
-  );
-
-  color: var(--black);
-  border: 1px solid var(--gold);
-
-  font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  text-align: center;
-  text-transform: uppercase;
-
-  transition: var(--transition);
-}
-
-.gc-button:hover {
-  background: transparent;
-  color: var(--gold-light);
-  border-color: var(--gold-light);
-  transform: translateY(-2px);
-}
-
-.gc-button:focus-visible,
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--gold-light);
-  outline-offset: 4px;
-}
-
-/* =========================================
-   TARJETAS
-========================================= */
-
-.gc-card {
-  min-width: 0;
-  padding: 30px;
-
-  background: linear-gradient(
-    145deg,
-    rgba(27,24,35,.96),
-    rgba(19,18,26,.98)
-  );
-
-  border: 1px solid var(--border-gold);
-
-  overflow-wrap: break-word;
-
-  transition:
-    transform var(--transition),
-    border-color var(--transition),
-    background var(--transition),
-    box-shadow var(--transition);
-}
-
-.gc-card:hover {
-  border-color: rgba(201,164,92,.65);
-
-  background: linear-gradient(
-    145deg,
-    rgba(35,28,45,.98),
-    rgba(19,18,26,.98)
-  );
-
-  box-shadow: 0 12px 35px rgba(0,0,0,.25);
-
-  transform: translateY(-4px);
-}
-
-.gc-card h2 {
-  margin-bottom: 15px;
-
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
-  line-height: 1.2;
-  letter-spacing: 1px;
-
-  overflow-wrap: break-word;
-  word-break: normal;
-}
-
-.gc-card h3 {
-  margin-bottom: 12px;
-}
-
-.gc-card p {
-  font-size: .85rem;
-  line-height: 1.9;
-}
-
-/* =========================================
-   CUADRÍCULAS
-========================================= */
-
-.gc-grid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-
-  gap: 28px;
-}
-
-/* =========================================
-   IMÁGENES
-========================================= */
-
-.gc-image {
-  display: block;
-
-  width: 100%;
-  max-width: 100%;
-
-  object-fit: cover;
-}
-
-.gc-card .gc-image {
-  margin-bottom: 20px;
-}
-
-/* =========================================
-   ENLACES SECUNDARIOS
-========================================= */
-
-.gc-back {
-  display: inline-block;
-
-  margin-top: 50px;
-
-  color: var(--gold);
-  font-size: .75rem;
-  font-weight: 500;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.gc-back:hover {
-  color: var(--gold-light);
-  transform: translateX(-4px);
-}
-
-/* =========================================
-   FORMULARIOS
-========================================= */
-
-.gc-form {
-  display: grid;
-  gap: 20px;
-
-  width: min(600px, 100%);
-  margin: auto;
-}
-
-.gc-form label {
-  display: block;
-  margin-bottom: 7px;
-
-  color: var(--gold-light);
-  font-size: .78rem;
-  font-weight: 500;
-  letter-spacing: .5px;
-}
-
-.gc-form input,
-.gc-form select,
-.gc-form textarea {
-  display: block;
-
-  width: 100%;
-  min-height: 48px;
-  padding: 14px 16px;
-
-  background: rgba(19,18,26,.95);
-
-  border: 1px solid var(--border-gold);
-  border-radius: 0;
-
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: .85rem;
-
-  transition: var(--transition);
-}
-
-.gc-form textarea {
-  min-height: 130px;
-  resize: vertical;
-}
-
-.gc-form input::placeholder,
-.gc-form textarea::placeholder {
-  color: #77717F;
-}
-
-.gc-form input:focus,
-.gc-form select:focus,
-.gc-form textarea:focus {
-  outline: none;
-
-  border-color: var(--gold);
-
-  box-shadow: 0 0 0 3px rgba(201,164,92,.10);
-}
-
-.gc-form select option {
-  background: var(--panel);
-  color: var(--white);
-}
-
-/* =========================================
-   PIE DE PÁGINA
-========================================= */
-
-.gc-footer {
-  width: 100%;
-  padding: 35px 6%;
-
-  background: rgba(9,9,13,.65);
-
-  border-top: 1px solid var(--border-gold);
-
-  text-align: center;
-
-  color: var(--muted);
-  font-size: .68rem;
-  font-weight: 400;
-  letter-spacing: 1.8px;
-  line-height: 2;
-}
-
-/* =========================================
-   RESPONSIVE · TABLETS
-========================================= */
-
-@media (max-width: 900px) {
-  .gc-header {
-    padding: 20px 4%;
-  }
-
-  .gc-nav {
-    gap: 12px 17px;
-  }
-
-  .gc-main {
-    padding: 70px 0;
-  }
-
-  .gc-grid {
-    gap: 20px;
-  }
-}
-
-/* =========================================
-   RESPONSIVE · CELULARES
-========================================= */
-
-@media (max-width: 700px) {
-  body {
-    background-attachment: scroll;
-  }
-
-  .gc-header {
-    flex-direction: column;
-    gap: 17px;
-
-    padding: 20px 5%;
-  }
-
-  .gc-logo {
-    text-align: center;
-    font-size: 1.55rem;
-  }
-
-  .gc-nav {
-    width: 100%;
-
-    justify-content: center;
-    gap: 12px 17px;
-  }
-
-  .gc-nav a {
-    font-size: .65rem;
-  }
-
-  .gc-main {
-    width: 90%;
-    padding: 55px 0;
-  }
-
-  .gc-heading {
-    margin-bottom: 40px;
-  }
-
-  .gc-heading h1 {
-    font-size: clamp(2.3rem, 11vw, 3.5rem);
-  }
-
-  .gc-heading p {
-    font-size: .68rem;
-    letter-spacing: 1.5px;
-  }
-
-  .gc-card {
-    padding: 23px;
-  }
-
-  .gc-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .gc-button {
-    max-width: 100%;
-    padding: 12px 22px;
-    font-size: .67rem;
-  }
-
-  .gc-footer {
-    padding: 28px 5%;
-    font-size: .62rem;
-  }
-}
-
-/* =========================================
-   RESPONSIVE · CELULARES PEQUEÑOS
-========================================= */
-
-@media (max-width: 380px) {
-  .gc-logo {
-    font-size: 1.3rem;
-    letter-spacing: 3px;
-  }
-
-  .gc-nav {
-    gap: 10px 13px;
-  }
-
-  .gc-nav a {
-    font-size: .6rem;
-  }
-
-  .gc-main {
-    width: 92%;
-  }
-
-  .gc-card {
-    padding: 18px;
-  }
-}
-
-/* =========================================
-   ACCESIBILIDAD
-========================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Comunidad | GLOBAL CROWNES 2027</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .community-hero {
+      text-align: center;
+      padding: 35px 20px 65px;
+    }
+
+    .community-hero .eyebrow {
+      color: var(--violet-light);
+      font-size: .72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .community-hero h1 {
+      margin: 15px 0;
+    }
+
+    .community-hero p {
+      max-width: 680px;
+      margin: auto;
+    }
+
+    .community-section {
+      margin-bottom: 75px;
+    }
+
+    .section-title {
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .section-description {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      text-align: center;
+      font-size: .85rem;
+    }
+
+    .community-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .category-card {
+      padding: 24px;
+      background: rgba(19,18,26,.85);
+      border: 1px solid var(--border-gold);
+      text-align: center;
+      transition: .3s ease;
+    }
+
+    .category-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .category-icon {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-family: var(--font-title);
+      font-size: 2rem;
+    }
+
+    .category-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .category-card p {
+      font-size: .78rem;
+    }
+
+    .forum-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+
+    .forum-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .filter-button {
+      padding: 9px 15px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border-gold);
+      font-size: .68rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .3s ease;
+    }
+
+    .filter-button:hover,
+    .filter-button.active {
+      color: var(--black);
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .forum-posts {
+      display: grid;
+      gap: 18px;
+    }
+
+    .forum-post {
+      padding: 25px;
+      background: rgba(19,18,26,.9);
+      border: 1px solid var(--border-gold);
+      transition: .3s ease;
+    }
+
+    .forum-post:hover {
+      border-color: rgba(201,164,92,.6);
+    }
+
+    .post-category {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .forum-post h3 {
+      margin-bottom: 10px;
+      font-size: 1.6rem;
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 13px;
+      color: var(--violet-light);
+      font-size: .7rem;
+    }
+
+    .forum-post p {
+      font-size: .85rem;
+      line-height: 1.9;
+    }
+
+    .post-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(201,164,92,.12);
+    }
+
+    .post-replies {
+      color: var(--muted);
+      font-size: .72rem;
+    }
+
+    .post-login {
+      color: var(--gold-light);
+      font-size: .7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .community-join {
+      padding: 45px 25px;
+      background:
+        linear-gradient(135deg, rgba(128,96,168,.2), rgba(19,18,26,.95));
+      border: 1px solid var(--border-gold);
+      text-align: center;
+    }
+
+    .community-join h2 {
+      margin-bottom: 15px;
+    }
+
+    .community-join p {
+      max-width: 650px;
+      margin: 0 auto 25px;
+    }
+
+    .rating-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+      padding: 35px;
+      background: rgba(19,18,26,.9);
+      border: 1px solid var(--border-gold);
+    }
+
+    .rating-intro {
+      text-align: center;
+    }
+
+    .rating-intro h3 {
+      margin-bottom: 10px;
+    }
+
+    .rating-stars {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .rating-stars button {
+      padding: 3px;
+      background: transparent;
+      border: none;
+      color: #625B68;
+      font-size: 2rem;
+      transition: .2s ease;
+    }
+
+    .rating-stars button:hover,
+    .rating-stars button.selected {
+      color: var(--gold);
+      transform: scale(1.12);
+    }
+
+    .rating-message {
+      min-height: 24px;
+      color: var(--gold-light);
+      font-size: .75rem;
+    }
+
+    .rating-bars {
+      display: grid;
+      gap: 12px;
+    }
+
+    .rating-row {
+      display: grid;
+      grid-template-columns: 45px 1fr;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .rating-track {
+      height: 7px;
+      background: #292431;
+      overflow: hidden;
+    }
+
+    .rating-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--violet), var(--gold));
+    }
+
+    .community-rules {
+      padding: 30px;
+      background: rgba(19,18,26,.75);
+      border: 1px solid var(--border-violet);
+    }
+
+    .community-rules h3 {
+      margin-bottom: 18px;
+    }
+
+    .community-rules ul {
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .community-rules li {
+      margin-bottom: 10px;
+      font-size: .83rem;
+    }
+
+    .community-note {
+      margin-top: 18px;
+      color: var(--violet-light);
+      font-size: .72rem;
+      text-align: center;
+    }
+
+    @media(max-width: 700px) {
+      .community-hero {
+        padding: 20px 5px 45px;
+      }
+
+      .rating-panel {
+        grid-template-columns: 1fr;
+        padding: 25px 18px;
+      }
+
+      .forum-toolbar {
+        align-items: flex-start;
+      }
+
+      .forum-post {
+        padding: 20px;
+      }
+
+      .community-join {
+        padding: 35px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ENCABEZADO -->
+
+  <header class="gc-header">
+    <a href="index.html" class="gc-logo">GLOBAL CROWNES</a>
+
+    <nav class="gc-nav">
+      <a href="index.html">Inicio</a>
+      <a href="concursantes.html">Concursantes</a>
+      <a href="entrevistas.html">Entrevistas</a>
+      <a href="galas.html">Galas</a>
+      <a href="votaciones.html">Votaciones</a>
+      <a href="resultados.html">Resultados</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="comunidad.html">Comunidad</a>
+    </nav>
+  </header>
+
+  <main class="gc-main">
+
+    <!-- PORTADA -->
+
+    <section class="community-hero">
+      <span class="eyebrow">GLOBAL CROWNES · EDICIÓN 2027</span>
+
+      <h1>NUESTRA COMUNIDAD</h1>
+
+      <p>
+        Un espacio para compartir ideas, conversar sobre el certamen,
+        expresar opiniones y conectar con quienes forman parte de
+        la comunidad Fakeland.
+      </p>
+    </section>
+
+    <!-- CATEGORÍAS -->
+
+    <section class="community-section">
+      <div class="gc-heading">
+        <h2>ESPACIOS DE ENCUENTRO</h2>
+        <p>Conversaciones que construyen comunidad</p>
+      </div>
+
+      <div class="community-categories">
+
+        <article class="category-card">
+          <span class="category-icon">01</span>
+          <h3>Debates</h3>
+          <p>Intercambio de ideas y opiniones sobre el certamen.</p>
+        </article>
+
+        <article class="category-card">
+          <span class="category-icon">02</span>
+          <h3>Arte y edición</h3>
+          <p>Un espacio dedicado a la creatividad y el trabajo de edición.</p>
+        </article>
+
+        <article class="category-card">
+          <span class="category-icon">03</span>
+          <h3>El certamen</h3>
+          <p>Conversaciones sobre galas, representantes y novedades.</p>
+        </article>
+
+        <article class="category-card">
+          <span class="category-icon">04</span>
+          <h3>Opiniones</h3>
+          <p>Experiencias, sugerencias y críticas constructivas.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- FORO -->
+
+    <section class="community-section">
+
+      <div class="gc-heading">
+        <h2>FORO DE LA COMUNIDAD</h2>
+        <p>Un lugar para expresarte</p>
+      </div>
+
+      <div class="forum-toolbar">
+
+        <div>
+          <h3>Conversaciones recientes</h3>
+          <p style="font-size:.75rem;">Publicaciones de ejemplo para presentar el foro.</p>
+        </div>
+
+        <a href="login.html" class="gc-button">
+          Iniciar sesión
+        </a>
+
+      </div>
+
+      <div class="forum-toolbar forum-filters">
+        <button class="filter-button active" data-filter="todos">Todas</button>
+        <button class="filter-button" data-filter="debates">Debates</button>
+        <button class="filter-button" data-filter="edicion">Arte y edición</button>
+        <button class="filter-button" data-filter="certamen">Certamen</button>
+        <button class="filter-button" data-filter="opiniones">Opiniones</button>
+      </div>
+
+      <div class="forum-posts">
+
+        <article class="forum-post" data-category="debates">
+          <span class="post-category">Debates</span>
+          <h3>¿Qué esperan de GLOBAL CROWNES 2027?</h3>
+
+          <div class="post-meta">
+            <span>Comunidad</span>
+            <span>Publicación de muestra</span>
+          </div>
+
+          <p>
+            Abrimos este espacio para conversar sobre las expectativas
+            de la primera edición, las propuestas de la comunidad y
+            aquello que les gustaría encontrar en el certamen.
+          </p>
+
+          <div class="post-footer">
+            <span class="post-replies">Conversación de ejemplo</span>
+            <a href="login.html" class="post-login">Participar →</a>
+          </div>
+        </article>
+
+        <article class="forum-post" data-category="edicion">
+          <span class="post-category">Arte y edición</span>
+          <h3>El valor del trabajo artístico manual</h3>
+
+          <div class="post-meta">
+            <span>Comunidad</span>
+            <span>Publicación de muestra</span>
+          </div>
+
+          <p>
+            Un espacio para destacar el proceso creativo, las técnicas,
+            la dedicación y el talento de quienes realizan fake-edits
+            tradicionales dentro de Fakeland.
+          </p>
+
+          <div class="post-footer">
+            <span class="post-replies">Conversación de ejemplo</span>
+            <a href="login.html" class="post-login">Participar →</a>
+          </div>
+        </article>
+
+        <article class="forum-post" data-category="certamen">
+          <span class="post-category">Certamen</span>
+          <h3>Las cinco galas de la edición 2027</h3>
+
+          <div class="post-meta">
+            <span>Comunidad</span>
+            <span>Publicación de muestra</span>
+          </div>
+
+          <p>
+            Conversemos sobre las distintas etapas del certamen,
+            sus propuestas artísticas y la participación de las
+            categorías MISS y MR.
+          </p>
+
+          <div class="post-footer">
+            <span class="post-replies">Conversación de ejemplo</span>
+            <a href="login.html" class="post-login">Participar →</a>
+          </div>
+        </article>
+
+        <article class="forum-post" data-category="opiniones">
+          <span class="post-category">Opiniones</span>
+          <h3>¿Qué podemos mejorar como comunidad?</h3>
+
+          <div class="post-meta">
+            <span>Comunidad</span>
+            <span>Publicación de muestra</span>
+          </div>
+
+          <p>
+            Las opiniones y sugerencias son importantes.
+            Este espacio está pensado para compartir propuestas,
+            señalar dificultades y ayudar a mejorar el proyecto.
+          </p>
+
+          <div class="post-footer">
+            <span class="post-replies">Conversación de ejemplo</span>
+            <a href="login.html" class="post-login">Participar →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- INVITACIÓN -->
+
+    <section class="community-section">
+      <div class="community-join">
+
+        <h2>FORMÁ PARTE DE LA CONVERSACIÓN</h2>
+
+        <p>
+          Para publicar, responder y participar en el foro será necesario
+          contar con una cuenta de GLOBAL CROWNES.
+        </p>
+
+        <a href="login.html" class="gc-button">
+          Acceso de usuarios
+        </a>
+
+      </div>
+    </section>
+
+    <!-- VALORACIONES -->
+
+    <section class="community-section">
+
+      <div class="gc-heading">
+        <h2>VALORÁ GLOBAL CROWNES</h2>
+        <p>Tu opinión también forma parte del proyecto</p>
+      </div>
+
+      <div class="rating-panel">
+
+        <div class="rating-intro">
+          <h3>¿Cómo calificarías nuestra página?</h3>
+
+          <p>
+            Seleccioná entre una y cinco estrellas para indicar
+            tu experiencia con el sitio.
+          </p>
+
+          <div class="rating-stars" id="ratingStars">
+            <button type="button" data-value="1" aria-label="1 estrella">★</button>
+            <button type="button" data-value="2" aria-label="2 estrellas">★</button>
+            <button type="button" data-value="3" aria-label="3 estrellas">★</button>
+            <button type="button" data-value="4" aria-label="4 estrellas">★</button>
+            <button type="button" data-value="5" aria-label="5 estrellas">★</button>
+          </div>
+
+          <p class="rating-message" id="ratingMessage">
+            Seleccioná una cantidad de estrellas.
+          </p>
+        </div>
+
+        <div class="rating-bars">
+
+          <div class="rating-row">
+            <span>5 ★</span>
+            <div class="rating-track">
+              <div class="rating-fill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="rating-row">
+            <span>4 ★</span>
+            <div class="rating-track">
+              <div class="rating-fill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="rating-row">
+            <span>3 ★</span>
+            <div class="rating-track">
+              <div class="rating-fill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="rating-row">
+            <span>2 ★</span>
+            <div class="rating-track">
+              <div class="rating-fill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="rating-row">
+            <span>1 ★</span>
+            <div class="rating-track">
+              <div class="rating-fill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <p style="font-size:.7rem; text-align:center;">
+            Las estadísticas aparecerán cuando se conecte el sistema de valoraciones.
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- REGLAMENTO DE COMUNIDAD -->
+
+    <section class="community-section">
+
+      <div class="gc-heading">
+        <h2>REGLAS DE CONVIVENCIA</h2>
+        <p>Una comunidad basada en el respeto</p>
+      </div>
+
+      <div class="community-rules">
+
+        <h3>Nuestros principios</h3>
+
+        <ul>
+          <li>Respetar a todos los integrantes de la comunidad.</li>
+          <li>Se permiten opiniones positivas, negativas y críticas constructivas.</li>
+          <li>No se permiten amenazas, acoso, discriminación ni ataques personales.</li>
+          <li>No publicar información privada de otras personas.</li>
+          <li>No realizar spam, publicidad engañosa ni publicaciones repetitivas.</li>
+          <li>Respetar el trabajo artístico y la autoría de los editores.</li>
+          <li>Utilizar las herramientas de denuncia cuando una publicación incumpla las reglas.</li>
+        </ul>
+
+      </div>
+
+      <p class="community-note">
+        La administración podrá moderar el contenido que incumpla las normas.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+
+  <footer class="gc-footer">
+    GLOBAL CROWNES © 2027 · COMUNIDAD OFICIAL
+  </footer>
+
+  <!-- INTERACCIONES VISUALES DE LA VISTA PREVIA -->
+
+  <script>
+    // Filtro visual de categorías del foro.
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const posts = document.querySelectorAll(".forum-post");
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.filter;
+
+        filterButtons.forEach(item => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        posts.forEach(post => {
+          const matches =
+            selected === "todos" ||
+            post.dataset.category === selected;
+
+          post.style.display = matches ? "block" : "none";
+        });
+      });
+    });
+
+    // Selección visual de estrellas.
+    // No guarda valoraciones: se conectará a Supabase más adelante.
+    const stars = document.querySelectorAll("#ratingStars button");
+    const ratingMessage = document.getElementById("ratingMessage");
+
+    stars.forEach(star => {
+      star.addEventListener("click", () => {
+        const value = Number(star.dataset.value);
+
+        stars.forEach(item => {
+          const selected = Number(item.dataset.value) <= value;
+          item.classList.toggle("selected", selected);
+        });
+
+        ratingMessage.textContent =
+          "Seleccionaste " + value + " de 5 estrellas. La valoración todavía no se guarda.";
+      });
+    });
+  </script>
+
+</body>
+</html>
