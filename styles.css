@@ -1,15 +1,34 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
 
+/* =========================================
+   GLOBAL CROWNES · IDENTIDAD VISUAL
+========================================= */
+
 :root {
   --black: #09090D;
   --panel: #13121A;
+  --panel-light: #1B1823;
   --violet: #8060A8;
+  --violet-light: #A78BC9;
   --gold: #C9A45C;
   --gold-light: #EAD39A;
   --white: #F5F2F7;
   --muted: #AAA4B3;
+
+  --border-gold: rgba(201,164,92,.22);
+  --border-violet: rgba(128,96,168,.25);
+
+  --font-title: 'Cormorant Garamond', serif;
+  --font-body: 'Montserrat', sans-serif;
+
+  --transition: .3s ease;
+  --content-width: 1200px;
 }
+
+/* =========================================
+   RESET GENERAL
+========================================= */
 
 * {
   margin: 0;
@@ -19,35 +38,85 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 30px;
 }
 
 body {
-    background-color: #09090D;
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  background-color: var(--black);
+
   background-image:
-    radial-gradient(ellipse at 0% 0%, rgba(128,96,168,0.24), transparent 38%),
-    radial-gradient(ellipse at 100% 15%, rgba(128,96,168,0.20), transparent 35%),
-    radial-gradient(ellipse at 50% 100%, rgba(75,35,100,0.18), transparent 42%);
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(128,96,168,.24),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 100% 15%,
+      rgba(128,96,168,.20),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(75,35,100,.18),
+      transparent 42%
+    );
+
   background-repeat: no-repeat;
+  background-attachment: fixed;
+
   color: var(--white);
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
+  font-size: 14px;
   font-weight: 300;
   line-height: 1.7;
-  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: .3s ease;
+  transition: var(--transition);
 }
 
 a:hover {
   color: var(--gold-light);
 }
 
-h1, h2, h3 {
-  font-family: 'Cormorant Garamond', serif;
+::selection {
+  background: var(--violet);
+  color: var(--white);
+}
+
+/* =========================================
+   TIPOGRAFÍA
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--font-title);
   font-weight: 500;
+  line-height: 1.15;
   letter-spacing: 2px;
 }
 
@@ -61,173 +130,524 @@ h2 {
   font-size: clamp(2rem, 5vw, 3.5rem);
 }
 
+h3 {
+  color: var(--gold-light);
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+}
+
+h4 {
+  color: var(--gold);
+}
+
 p {
   color: var(--muted);
 }
 
-button {
-  cursor: pointer;
-  font-family: 'Montserrat', sans-serif;
-}
+/* =========================================
+   ENCABEZADO Y NAVEGACIÓN
+========================================= */
 
 .gc-header {
+  position: relative;
+  z-index: 20;
+
   width: 100%;
-  padding: 25px 6%;
+  min-height: 85px;
+  padding: 22px 6%;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(201,164,92,.2);
+  gap: 25px;
+
+  background: rgba(9,9,13,.82);
+  border-bottom: 1px solid var(--border-gold);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .gc-logo {
+  flex-shrink: 0;
+
   color: var(--gold);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.8rem;
+  font-family: var(--font-title);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 600;
   letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.gc-logo:hover {
+  color: var(--gold-light);
 }
 
 .gc-nav {
   display: flex;
+  align-items: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 25px;
+  gap: 12px 25px;
 }
 
 .gc-nav a {
+  position: relative;
+
   color: var(--white);
-  font-size: .75rem;
-  letter-spacing: 1px;
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
+}
+
+.gc-nav a::after {
+  content: "";
+
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--gold);
+  transition: var(--transition);
 }
 
 .gc-nav a:hover {
   color: var(--gold);
 }
 
+.gc-nav a:hover::after {
+  width: 100%;
+}
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
+
 .gc-main {
-  width: min(1200px, 90%);
-  margin: auto;
-  padding: 90px 0;
+  width: min(var(--content-width), 90%);
+  min-height: 55vh;
+
+  margin: 0 auto;
+  padding: 85px 0;
 }
 
 .gc-heading {
+  max-width: 850px;
+  margin: 0 auto 60px;
+
   text-align: center;
-  margin-bottom: 55px;
+}
+
+.gc-heading h1 {
+  margin-bottom: 15px;
 }
 
 .gc-heading p {
   margin-top: 12px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+
+  color: var(--muted);
   font-size: .75rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 1.9;
+  text-transform: uppercase;
 }
 
+.gc-heading::after {
+  content: "";
+
+  display: block;
+
+  width: 75px;
+  height: 2px;
+
+  margin: 28px auto 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold),
+    transparent
+  );
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
 .gc-button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 46px;
   padding: 13px 30px;
-  background: var(--gold);
+
+  background: linear-gradient(
+    135deg,
+    var(--gold),
+    var(--gold-light)
+  );
+
   color: var(--black);
   border: 1px solid var(--gold);
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: 2px;
+
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-align: center;
   text-transform: uppercase;
+
+  transition: var(--transition);
 }
 
 .gc-button:hover {
   background: transparent;
-  color: var(--gold);
+  color: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
 }
+
+.gc-button:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   TARJETAS
+========================================= */
 
 .gc-card {
   min-width: 0;
-  background: var(--panel);
-  border: 1px solid rgba(201,164,92,.18);
-  padding: 25px;
-  transition: .3s ease;
+  padding: 30px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(27,24,35,.96),
+    rgba(19,18,26,.98)
+  );
+
+  border: 1px solid var(--border-gold);
+
   overflow-wrap: break-word;
+
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
 }
 
 .gc-card:hover {
-  border-color: var(--gold);
+  border-color: rgba(201,164,92,.65);
+
+  background: linear-gradient(
+    145deg,
+    rgba(35,28,45,.98),
+    rgba(19,18,26,.98)
+  );
+
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+
   transform: translateY(-4px);
 }
 
 .gc-card h2 {
-  font-size: clamp(1.4rem, 3vw, 2.5rem);
+  margin-bottom: 15px;
+
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
   line-height: 1.2;
   letter-spacing: 1px;
+
   overflow-wrap: break-word;
   word-break: normal;
 }
 
-.gc-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-  gap: 25px;
+.gc-card h3 {
+  margin-bottom: 12px;
 }
 
+.gc-card p {
+  font-size: .85rem;
+  line-height: 1.9;
+}
+
+/* =========================================
+   CUADRÍCULAS
+========================================= */
+
+.gc-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+
+  gap: 28px;
+}
+
+/* =========================================
+   IMÁGENES
+========================================= */
+
 .gc-image {
-  width: 100%;
   display: block;
+
+  width: 100%;
+  max-width: 100%;
+
   object-fit: cover;
 }
 
+.gc-card .gc-image {
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   ENLACES SECUNDARIOS
+========================================= */
+
 .gc-back {
   display: inline-block;
+
   margin-top: 50px;
+
   color: var(--gold);
-  font-size: .8rem;
-  letter-spacing: 1px;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
-.gc-footer {
-  padding: 35px 6%;
-  border-top: 1px solid rgba(201,164,92,.2);
-  text-align: center;
-  color: var(--muted);
-  font-size: .7rem;
-  letter-spacing: 2px;
+.gc-back:hover {
+  color: var(--gold-light);
+  transform: translateX(-4px);
 }
+
+/* =========================================
+   FORMULARIOS
+========================================= */
 
 .gc-form {
+  display: grid;
+  gap: 20px;
+
   width: min(600px, 100%);
   margin: auto;
-  display: grid;
-  gap: 18px;
+}
+
+.gc-form label {
+  display: block;
+  margin-bottom: 7px;
+
+  color: var(--gold-light);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: .5px;
 }
 
 .gc-form input,
 .gc-form select,
 .gc-form textarea {
+  display: block;
+
   width: 100%;
-  padding: 14px;
-  background: var(--panel);
-  border: 1px solid rgba(201,164,92,.3);
+  min-height: 48px;
+  padding: 14px 16px;
+
+  background: rgba(19,18,26,.95);
+
+  border: 1px solid var(--border-gold);
+  border-radius: 0;
+
   color: var(--white);
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body);
+  font-size: .85rem;
+
+  transition: var(--transition);
 }
 
-.gc-form label {
-  color: var(--gold-light);
-  font-size: .8rem;
+.gc-form textarea {
+  min-height: 130px;
+  resize: vertical;
 }
 
-@media(max-width: 700px) {
+.gc-form input::placeholder,
+.gc-form textarea::placeholder {
+  color: #77717F;
+}
+
+.gc-form input:focus,
+.gc-form select:focus,
+.gc-form textarea:focus {
+  outline: none;
+
+  border-color: var(--gold);
+
+  box-shadow: 0 0 0 3px rgba(201,164,92,.10);
+}
+
+.gc-form select option {
+  background: var(--panel);
+  color: var(--white);
+}
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+.gc-footer {
+  width: 100%;
+  padding: 35px 6%;
+
+  background: rgba(9,9,13,.65);
+
+  border-top: 1px solid var(--border-gold);
+
+  text-align: center;
+
+  color: var(--muted);
+  font-size: .68rem;
+  font-weight: 400;
+  letter-spacing: 1.8px;
+  line-height: 2;
+}
+
+/* =========================================
+   RESPONSIVE · TABLETS
+========================================= */
+
+@media (max-width: 900px) {
   .gc-header {
-    flex-direction: column;
-    gap: 20px;
+    padding: 20px 4%;
   }
 
   .gc-nav {
-    justify-content: center;
-    gap: 14px;
+    gap: 12px 17px;
   }
 
   .gc-main {
+    padding: 70px 0;
+  }
+
+  .gc-grid {
+    gap: 20px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE · CELULARES
+========================================= */
+
+@media (max-width: 700px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .gc-header {
+    flex-direction: column;
+    gap: 17px;
+
+    padding: 20px 5%;
+  }
+
+  .gc-logo {
+    text-align: center;
+    font-size: 1.55rem;
+  }
+
+  .gc-nav {
+    width: 100%;
+
+    justify-content: center;
+    gap: 12px 17px;
+  }
+
+  .gc-nav a {
+    font-size: .65rem;
+  }
+
+  .gc-main {
+    width: 90%;
     padding: 55px 0;
   }
 
+  .gc-heading {
+    margin-bottom: 40px;
+  }
+
+  .gc-heading h1 {
+    font-size: clamp(2.3rem, 11vw, 3.5rem);
+  }
+
+  .gc-heading p {
+    font-size: .68rem;
+    letter-spacing: 1.5px;
+  }
+
   .gc-card {
-    padding: 20px;
+    padding: 23px;
+  }
+
+  .gc-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .gc-button {
+    max-width: 100%;
+    padding: 12px 22px;
+    font-size: .67rem;
+  }
+
+  .gc-footer {
+    padding: 28px 5%;
+    font-size: .62rem;
+  }
+}
+
+/* =========================================
+   RESPONSIVE · CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 380px) {
+  .gc-logo {
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+  }
+
+  .gc-nav {
+    gap: 10px 13px;
+  }
+
+  .gc-nav a {
+    font-size: .6rem;
+  }
+
+  .gc-main {
+    width: 92%;
+  }
+
+  .gc-card {
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
